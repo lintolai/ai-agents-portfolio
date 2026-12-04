@@ -1,6 +1,6 @@
 # Dental-lab image-matching pipeline with human review
 
-An agent pipeline that picked the best image for every slot of a 116-page dental-lab website, with a human finding candidates and checking the result. Client project, US, 2026.
+An agent pipeline that picked the best image for every slot of a 116-page dental-lab website, with a human finding candidates and checking the result. Client project (US company), 2026; accepted.
 
 ## Problem
 
@@ -30,6 +30,7 @@ flowchart LR
 - **One shared candidate pool for the whole site,** so an image is never used twice and the best candidate can move to the slot where it fits best.
 - **Score on two axes:** realism and clinical fit — a good-looking image of the wrong product is a failure.
 - **Semi-manual orchestration.** A human finds candidates and feeds them to the agents, then checks the result. Agents do the scoring, dedup and placement; the human owns the final call.
+- **Automate the judgement, not the search.** Automating the candidate search was the obvious next step and I had the design for it, but for a single ~350-image project the build and debugging would have cost more time than sourcing by hand and letting the agents do the scoring and selection. So I automated the judgement, not the search.
 
 ## Numbers
 
@@ -44,8 +45,8 @@ flowchart LR
 | Good candidates kept in reserve | 146 |
 | Manual effort saved | ≈ 30 hours (349 images × ~5 min, plus hard cases) |
 
-The work was accepted; the client launched the site on their own, so there are no conversion metrics.
+The work was accepted; the company launched the site on its own, so there are no conversion metrics.
 
 ## What I'd do next
 
-- TODO (Yana): not in the source notes. For example: automate candidate search, which is still manual today — write it only if it's what you'd actually do.
+- For a repeat project at larger volume: automated candidate search on the same scoring pipeline.

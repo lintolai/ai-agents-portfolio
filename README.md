@@ -6,10 +6,10 @@ This repository describes four projects: the problem, the architecture, the key 
 
 | Project | Status | In one line |
 |---|---|---|
+| [Dental-lab image-matching pipeline](03-dental-image-pipeline/) | Client project (US company), accepted | 349 images placed across a 116-page site, 146 good candidates in reserve, ≈ 30 h of manual work saved |
 | [Multi-agent matching system](01-multi-agent-matching/) | In production | Collects records from 540+ sources, filters them in code, then rates them with an LLM against a profile — ~$0.001 per assessed record |
-| [Networking agent with a draft-only AI secretary](02-networking-agent/) | Working, ready for beta users | Relationship graph over an encrypted contact database; the secretary drafts replies, a human approves every send |
-| [Dental-lab image-matching pipeline](03-dental-image-pipeline/) | Delivered and accepted | 349 images placed across a 116-page site, 146 good candidates in reserve, ≈ 30 h of manual work saved |
-| [Course builder: plugin + MCP server](04-course-builder/) | Done | Pulls course content out of a hosted course platform into a better local system |
+| [Networking agent with a draft-only AI secretary](02-networking-agent/) | Built multi-user from the start; open to beta testers | Relationship graph over an encrypted contact database; the secretary drafts replies, a human approves every send |
+| [Course builder: plugin + MCP server](04-course-builder/) | Done; used on another course author's courses | Pulls course content from GetCourse and other sources and rebuilds it into a local system with a new structure and UI |
 
 ## How I work
 

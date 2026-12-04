@@ -2,7 +2,7 @@
 
 A Telegram agent that keeps a relationship graph over an encrypted contact database, and a secretary that drafts replies to personal chats — but never sends anything without the owner's approval.
 
-Status: working and long debugged; ready for beta users (pricing not decided yet). Built to be transferable to other users from the start.
+Status: built multi-user from the start; open to beta testers.
 
 ## Problem
 
@@ -35,9 +35,7 @@ flowchart LR
 ## Numbers
 
 - Voice transcription: almost free.
-- TODO (Yana): any numbers you're happy to publish — monthly cost of this agent, number of contacts or notes handled, how long it has been in daily use. None are in the source notes.
 
 ## What I'd do next
 
-- Open it to beta users; the pricing is the open question.
-- TODO (Yana): anything else you'd add.
+- Settle the pricing.
