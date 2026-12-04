@@ -2,7 +2,7 @@
 
 AI agents and multi-agent systems in production, built solo with AI coding agents (Claude Code, Cursor, DeepSeek).
 
-This repository describes four projects: the problem, the architecture, the key decisions and the numbers. It holds no source code from the project repositories and no real data.
+This repository describes four projects. Each write-up covers the problem, the key decisions and the results. It holds no source code from the project repositories and no real data.
 
 | Project | Status | In one line |
 |---|---|---|
