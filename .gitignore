@@ -1,0 +1,15 @@
+# This repo holds descriptions only. Never commit secrets or data.
+.env
+.env.*
+*.key
+*.pem
+*.session
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.backup
+backups/
+*.log
+logs/
+.DS_Store
