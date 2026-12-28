@@ -7,7 +7,7 @@ This repository describes four projects. Each write-up covers the problem, the k
 | Project | Status | In one line |
 |---|---|---|
 | [Dental-lab image-matching pipeline](03-dental-image-pipeline/) | Client project (US company), accepted | 349 images placed across a 116-page site, 146 good candidates in reserve, ≈ 30 h of manual work saved |
-| [Multi-agent matching system](01-multi-agent-matching/) | In production | Collects records from 540+ sources, filters them in code, then rates them with an LLM against a profile — ~$0.001 per assessed record |
+| [Multi-agent matching system](01-multi-agent-matching/) | In production | Collects records from 700+ sources, filters them in code, then rates them with an LLM against a profile — ~$0.001 per assessed record |
 | [Networking agent with a draft-only AI secretary](02-networking-agent/) | Built multi-user from the start; open to beta testers | Relationship graph over an encrypted contact database; the secretary drafts replies, a human approves every send |
 | [Course builder: plugin + MCP server](04-course-builder/) | Done; used on another course author's courses | Pulls course content from GetCourse and other sources and rebuilds it into a local system with a new structure and UI |
 
