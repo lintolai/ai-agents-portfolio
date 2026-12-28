@@ -34,7 +34,7 @@ flowchart LR
 
 | | |
 |---|---|
-| Records in the database | 34,600+ |
+| Records in the database | 60,000+ unique |
 | Duplicates removed | ~2,330 of 28,000 |
 | Cost per assessed record | ~$0.001 |
 | Full re-score of 8.4k records (batches of 400) | ~$3–4 |
