@@ -1,46 +1,56 @@
 # Multi-agent matching system
 
-A multi-agent system that collects records from many sources, filters them cheaply in code, and rates what is left with an LLM against a profile. A Telegram chat is only its interface.
+Every day it goes through new records from 700+ public sources and leaves me a short list to read. In the week of 21–27 December 2026 that was about 430 new records a day, cut down to about 7.
 
-## Problem
-
-The relevant records are scattered across boards, Telegram channels and the career pages of hundreds of companies. Aggregators that collect them are incomplete and often wrong about location and freshness. Reading everything by hand doesn't scale; sending everything to a strong model is too expensive.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    S1[540+ company career pages<br/>Greenhouse, Lever, Ashby and others] --> C[Collectors]
-    S2[Telegram channels] --> C
-    S3[Boards] --> C
-    C --> D[Dedup + storage<br/>34,600+ records]
-    D --> F[Code filter<br/>no LLM call]
-    F --> R[LLM rating against the profile<br/>cheap model]
-    R --> U[Telegram interface<br/>daily list, labels]
-    U -->|labels| P[Profile recalculation<br/>strong model]
-    P --> R
-```
-
-## Key decisions
-
-- **Go to the source, not the aggregator.** The system reads company career pages directly through the platforms behind them (five platforms supported) instead of relying on aggregators. Telegram sources were found by snowballing from channel to channel.
-- **Code filter before any LLM call.** Everything that can be decided by a rule is decided in code; the model only sees records that passed.
-- **A profile calibrated on real decisions.** The profile was built from 84 real labelling decisions (→ a framework of target types), plus follow-up interviews. Recalculating the profile runs in a session with a heavier model.
-- **Eligibility by region.** The system tracks from which countries an organisation actually works with people remotely, so records that look open but aren't are filtered out.
-- **Cost routing.** Routine processing runs on the DeepSeek API; management and heavy re-assessment go through Claude.
-- **Built to be operated safely.** Daily spend cap, alerts, 128+ tests and one-command rollback.
+This is my own system, built for my own use and running daily. I wrote the spec and the acceptance criteria, AI coding agents wrote the code, and I test it, deploy it and keep it running. The write-up covers how it works. The data itself is private.
 
 ## Numbers
 
 | | |
 |---|---|
-| Records in the database | 60,000+ unique |
-| Duplicates removed | ~2,330 of 28,000 |
-| Cost per assessed record | ~$0.001 |
-| Full re-score of 8.4k records (batches of 400) | ~$3–4 |
-| Run cost, server included | ≈ $25 / month (≈ €3/month VPS shared with other services) |
+| Unique records collected | 60,000+ in two months |
+| Duplicates removed | about 6,850 of 70,800 |
+| Rated by a model | about 20,700 |
+| Cost per new record (extraction and rating) | ~$0.001 |
+| Running cost, server included | about $25 a month |
 | Tests | 128+ |
 
-## What I'd do next
+Record counts are from 28 December 2026. Costs were measured in November.
 
-- More sources: closed Telegram groups and more regional boards.
+## Problem
+
+The records are scattered across websites, Telegram channels and public feeds. The same one often shows up several times, and details like location or date can be wrong. It's too much to read by hand, and running everything through a strong model would cost too much.
+
+## How it works
+
+```mermaid
+flowchart LR
+    S1[600+ websites] --> F1[Code filter<br/>no model call]
+    F1 --> E[Extraction<br/>cheap model]
+    S2[100+ Telegram channels] --> E
+    S3[Public feeds] --> E
+    E --> D[Dedup + storage]
+    D --> F2[Code filter]
+    F2 --> R[Rating against a profile<br/>cheap model]
+    R --> U[Daily list in Telegram<br/>I label the results]
+    U -->|labels| P[Profile update<br/>strong model]
+    P --> R
+```
+
+Each model step has one narrow job. One turns raw posts into fields, another rates them against a profile, and a stronger model updates that profile from my labels.
+
+## Key decisions
+
+- **Rules in code, judgment in the model.** Websites are filtered before any model call: about 36,000 entries read, about 2,200 passed. Across all sources, about a third of the unique records get to the rating step.
+- **The profile comes from real decisions.** I started with 84 records I had labelled myself, not with a list of keywords.
+- **Changes are tested before release.** I replay a new rating rule on 317 labelled cases. One change would have hidden records I wanted to see, so I didn't ship it.
+- **Cheap model for volume, strong model for expensive mistakes.** Routine work runs on the DeepSeek API. Profile updates and heavy re-checks go through Claude.
+- **Limits by default.** There are daily limits on model calls and spend, alerts, and a one-command rollback.
+
+## What broke
+
+In December the nightly backup failed because old database copies had filled 95% of the server disk. No data was lost. Now the backup checks free space first, I get an alert when space runs low, and only the three newest copies are kept.
+
+## Where else this works
+
+The same setup would fit supplier search, lead lists or support tickets: rules first, a model for what needs judgment, and a person who makes the decision.
